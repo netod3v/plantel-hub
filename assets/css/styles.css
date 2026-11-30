@@ -2142,3 +2142,10 @@ body.composer-focused .note-card{
     transition: none !important;
   }
 }
+
+[data-install-app][hidden]{display:none!important;}
+.install-login{width:100%;min-height:44px;margin-top:12px;}
+.install-dialog{width:min(360px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;color:var(--text);background:var(--surface,#fff);}
+.install-dialog::backdrop{background:rgba(13,35,24,.6);}
+.install-dialog h2{margin:0 0 10px;font-size:1.15rem;}
+.install-dialog p{margin:0 0 18px;line-height:1.5;}
