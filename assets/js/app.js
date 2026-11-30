@@ -671,6 +671,7 @@ function enforceBanCheck(){
 }
 
 let authResolved = false;
+let appLoadingTimeout;
 function updateBodyScrollLock(){
   const loginVisible = !loginScreen.classList.contains('hidden');
   const drawerOpen = accountDrawerOverlay && accountDrawerOverlay.classList.contains('open');
@@ -694,10 +695,15 @@ onAuthStateChanged(auth, (user)=>{
     if(noteCard){ noteCard.classList.remove('hidden'); }
     updateBodyScrollLock();
     // mostra (ou mantém) a tela de carregamento até os dados essenciais chegarem
-    if(wrapApp.classList.contains('hidden')) loadingScreen.classList.remove('hidden');
+    if(wrapApp.classList.contains('hidden')){
+      loadingScreen.classList.remove('hidden');
+      clearTimeout(appLoadingTimeout);
+      appLoadingTimeout = setTimeout(showSignedInApp, 10000);
+    }
     if(!listenersStarted){ listenersStarted = true; startDataListeners(); }
   } else {
     currentUid = null;
+    clearTimeout(appLoadingTimeout);
     document.documentElement.removeAttribute('data-labs');
     document.documentElement.removeAttribute('data-labs-member');
     document.title = 'Plantel Hub';
@@ -3138,20 +3144,16 @@ function syncPrivateSubscription(){
 }
 
 let appLoaded = { posts: false, users: false };
-function markLoaded(key){
-  appLoaded[key] = true;
-  if(appLoaded.posts && appLoaded.users){
-    loadingScreen.classList.add('hidden');
-    wrapApp.classList.remove('hidden');
-  }
-}
-// segurança: se algo travar (rede lenta, erro silencioso), não deixa o
-// usuário preso na tela de carregamento pra sempre
-setTimeout(()=>{
-  if(!wrapApp.classList.contains('hidden')) return;
+function showSignedInApp(){
+  if(!currentUid) return;
+  clearTimeout(appLoadingTimeout);
   loadingScreen.classList.add('hidden');
   wrapApp.classList.remove('hidden');
-}, 10000);
+}
+function markLoaded(key){
+  appLoaded[key] = true;
+  if(appLoaded.posts && appLoaded.users) showSignedInApp();
+}
 
 let dataUnsubs = [];
 function stopDataListeners(){
