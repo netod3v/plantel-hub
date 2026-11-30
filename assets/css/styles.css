@@ -1048,8 +1048,8 @@ footer{margin:50px 0 20px;padding-top:20px;border-top:1px solid var(--border);
   padding:20px;z-index:100;overflow:hidden;
 }
 #login-screen.hidden{display:none;}
-.login-card{position:relative;width:100%;max-width:340px;max-height:100%;overflow-y:auto;}
-.login-card .login-theme-btn{position:absolute;top:12px;right:12px;width:44px;height:44px;}
+.login-card{width:100%;max-width:340px;max-height:100%;overflow-y:auto;}
+#login-screen .login-theme-btn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;z-index:1;}
 .login-logo-wrap{width:64px;height:64px;border-radius:16px;overflow:hidden;margin:0 auto 16px;}
 .login-logo{display:block;width:100%;height:100%;object-fit:cover;}
 .login-card h1{font-size:19px;margin-bottom:4px;}
