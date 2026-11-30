@@ -1528,20 +1528,23 @@ const THEME_KEY = 'plantel_theme';
 const THEME_CYCLE = ['light', 'dark', 'black'];
 const THEME_LABELS = { light: 'Modo claro', dark: 'Modo escuro', black: 'Modo preto' };
 const themeBtn = document.getElementById('theme-btn');
+const themeButtons = document.querySelectorAll('[data-theme-toggle]');
 function applyTheme(theme){
   if(!THEME_CYCLE.includes(theme)) theme = 'light';
   document.documentElement.setAttribute('data-theme', theme);
-  themeBtn.classList.toggle('on', theme === 'dark' || theme === 'black');
-  themeBtn.classList.toggle('theme-black', theme === 'black');
-  themeBtn.setAttribute('aria-label', 'Tema: ' + THEME_LABELS[theme] + ' (clique pra trocar)');
+  themeButtons.forEach(button => {
+    button.classList.toggle('on', theme === 'dark' || theme === 'black');
+    button.classList.toggle('theme-black', theme === 'black');
+    button.setAttribute('aria-label', 'Tema: ' + THEME_LABELS[theme] + ' (clique pra trocar)');
+  });
   localStorage.setItem(THEME_KEY, theme);
 }
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-themeBtn.addEventListener('click', ()=>{
+themeButtons.forEach(button => button.addEventListener('click', ()=>{
   const current = document.documentElement.getAttribute('data-theme');
   const idx = THEME_CYCLE.indexOf(current);
   applyTheme(THEME_CYCLE[(idx + 1) % THEME_CYCLE.length]);
-});
+}));
 
 /* ===== tela cheia ===== */
 const fsBtn = document.getElementById('fullscreen-btn');

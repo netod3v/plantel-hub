@@ -126,10 +126,10 @@ html[data-labs="true"] .btn-primary{background:linear-gradient(135deg,var(--fore
 .icon-btn .icon-b{display:none;}
 .icon-btn.on .icon-a{display:none;}
 .icon-btn.on .icon-b{display:block;}
-#theme-btn .icon-c{display:none;}
-#theme-btn.theme-black .icon-a,
-#theme-btn.theme-black .icon-b{display:none;}
-#theme-btn.theme-black .icon-c{display:block;}
+[data-theme-toggle] .icon-c{display:none;}
+[data-theme-toggle].theme-black .icon-a,
+[data-theme-toggle].theme-black .icon-b{display:none;}
+[data-theme-toggle].theme-black .icon-c{display:block;}
 
 .preview-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;}
 .preview-card{
@@ -1048,7 +1048,8 @@ footer{margin:50px 0 20px;padding-top:20px;border-top:1px solid var(--border);
   padding:20px;z-index:100;overflow:hidden;
 }
 #login-screen.hidden{display:none;}
-.login-card{width:100%;max-width:340px;max-height:100%;overflow-y:auto;}
+.login-card{position:relative;width:100%;max-width:340px;max-height:100%;overflow-y:auto;}
+.login-card .login-theme-btn{position:absolute;top:12px;right:12px;width:44px;height:44px;}
 .login-logo-wrap{width:64px;height:64px;border-radius:16px;overflow:hidden;margin:0 auto 16px;}
 .login-logo{display:block;width:100%;height:100%;object-fit:cover;}
 .login-card h1{font-size:19px;margin-bottom:4px;}
